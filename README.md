@@ -7,7 +7,7 @@
 - `data/`: Dữ liệu kiểm thử thực nghiệm.
 
 ## 2. Dữ liệu & Trọng số mô hình lớn
-- **Dataset & Trọng số BERT (Deep Learning):** [Tải tại Google Drive](DÁN_LINK_GOOGLE_DRIVE_CỦA_BẠN_VÀO_ĐÂY)
+- **Dataset & Trọng số BERT (Deep Learning):** [Tải tại Google Drive]([https://drive.google.com/drive/folders/1tFpTojyNLaMhYJH0JKjRFAv7BBPd0SLV?usp=sharing])
 
 ## 3. Hướng dẫn cài đặt và chạy Web Demo
 ```bash
