@@ -1,0 +1,11 @@
+# Bỏ qua môi trường ảo và file tạm Python
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Bỏ qua file trọng số BERT và dataset gốc quá 100MB
+*.safetensors
+*.bin
+*.h5
+data/raw_*.csv
