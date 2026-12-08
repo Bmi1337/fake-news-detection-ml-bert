@@ -10,7 +10,7 @@ stop_words = set(stopwords.words("english"))
 app = Flask(__name__)
 
 # Tải các mô hình đã huấn luyện
-tfid = joblib.load("saved_models/tfidf.pkl")
+tfid = joblib.load("models/tfidf.pkl")
 models_ml = {
     "Logistic Regression": joblib.load("saved_models/lr.pkl"),
     "Naïve Bayes": joblib.load("saved_models/nb.pkl"),
