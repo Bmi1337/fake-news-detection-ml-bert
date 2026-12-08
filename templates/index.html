@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Phát hiện Tin giả - Tiểu luận NLP</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; margin: 0; padding: 30px; color: #333; }
+        .container { max-width: 850px; margin: auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        h1 { text-align: center; color: #1e3a8a; margin-bottom: 8px; }
+        p.subtitle { text-align: center; color: #64748b; margin-bottom: 25px; }
+        textarea { width: 100%; height: 140px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; box-sizing: border-box; }
+        .btn-group { margin-top: 15px; display: flex; gap: 10px; }
+        button { padding: 12px 24px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+        .btn-primary { background: #2563eb; color: white; }
+        .btn-primary:hover { background: #1d4ed8; }
+        .btn-sample { background: #e2e8f0; color: #334155; }
+        table { width: 100%; border-collapse: collapse; margin-top: 25px; }
+        th, td { padding: 12px 15px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        th { background: #f8fafc; color: #1e293b; }
+        .badge-real { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 20px; font-weight: bold; }
+        .badge-fake { background: #fee2e2; color: #991b1b; padding: 4px 10px; border-radius: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hệ Thống Phát Hiện Tin Giả (Fake News Detection)</h1>
+        <p class="subtitle">So sánh mô hình Học máy (LR, NB, RF, SVM) và Học sâu (BERT) trên tập dữ liệu ISOT</p>
+
+        <form method="POST">
+            <textarea id="news_text" name="news_text" placeholder="Nhập tiêu đề hoặc nội dung bài báo tiếng Anh cần kiểm chứng...">{{ input_text }}</textarea>
+            <div class="btn-group">
+                <button type="submit" class="btn-primary">Phân tích & Dự đoán</button>
+                <button type="button" class="btn-sample" onclick="fillSample(1)">Mẫu Tin Thật</button>
+                <button type="button" class="btn-sample" onclick="fillSample(0)">Mẫu Tin Giả</button>
+            </div>
+        </form>
+
+        {% if results %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Mô hình phân loại</th>
+                    <th>Kết quả dự đoán</th>
+                    <th>Độ tin cậy</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in results %}
+                <tr>
+                    <td><strong>{{ item.name }}</strong></td>
+                    <td>
+                        <span class="{{ 'badge-real' if item.is_real else 'badge-fake' }}">
+                            {{ item.label }}
+                        </span>
+                    </td>
+                    <td>{{ item.confidence }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+
+    <script>
+        function fillSample(type) {
+            const box = document.getElementById("news_text");
+            if (type === 1) {
+                box.value = "WASHINGTON (Reuters) - The U.S. Senate passed a bipartisan funding bill on Thursday to keep federal agencies operating through the end of the fiscal year.";
+            } else {
+                box.value = "BREAKING: Scientists confirm drinking three cups of coffee mixed with lemon juice cures all viruses overnight, mainstream media hides the truth!";
+            }
+        }
+    </script>
+</body>
+</html>
