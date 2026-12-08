@@ -12,15 +12,15 @@ app = Flask(__name__)
 # Tải các mô hình đã huấn luyện
 tfid = joblib.load("models/tfidf.pkl")
 models_ml = {
-    "Logistic Regression": joblib.load("saved_models/lr.pkl"),
-    "Naïve Bayes": joblib.load("saved_models/nb.pkl"),
-    "Random Forest": joblib.load("saved_models/rf.pkl"),
-    "SVM": joblib.load("saved_models/svm.pkl"),
+    "Logistic Regression": joblib.load("models/lr.pkl"),
+    "Naïve Bayes": joblib.load("models/nb.pkl"),
+    "Random Forest": joblib.load("models/rf.pkl"),
+    "SVM": joblib.load("models/svm.pkl"),
 }
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-tokenizer = BertTokenizer.from_pretrained("saved_models/bert_model")
-bert_model = BertForSequenceClassification.from_pretrained("saved_models/bert_model").to(device)
+tokenizer = BertTokenizer.from_pretrained("models/bert_model")
+bert_model = BertForSequenceClassification.from_pretrained("models/bert_model").to(device)
 bert_model.eval()
 
 def cleaning(text):
